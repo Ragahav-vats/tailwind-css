@@ -75,6 +75,39 @@ const filters = [
     },
 ]
 
+const priceRange= [
+    { from : 0, to: 250, name : 'Rs.0 - Rs.250' },
+    { from : 251, to: 500, name : 'Rs.251 - Rs.500' },
+    { from : 501, to: 750, name : 'Rs.501 - Rs.750' },
+    { from : 751, to: 1000, name : 'Rs.751 - Rs.1000' },
+    { from : 1001, to: 2000, name : 'Rs.1001 - Rs.2000' },
+    { from : 2001, to: 5000, name : 'Rs.2001 - Rs.5000' },
+    { from : 5001, to: 10000, name : 'Rs.5001 - Rs.10000' },
+    { from : 10001, to: 2000000000, name : 'Rs.10001 and Above' }
+]
+
+const discountedRange = [
+    { from : 1, to: 10, name : '0% - 10%' },
+    { from : 11, to: 20, name : '11% - 20%' },
+    { from : 21, to: 30, name : '21% - 30%' },
+    { from : 31, to: 40, name : '31% - 40%' },
+    { from : 41, to: 50, name : '41% - 50%' },
+    { from : 51, to: 60, name : '51% - 60%' },
+    { from : 61, to: 70, name : '61% - 70%' },
+    { from : 71, to: 80, name : '71% - 80%' },
+    { from : 81, to: 90, name : '81% - 90%' },
+    { from : 91, to: 100, name : '91% - 100%' }
+]
+
+const ratingRange = [
+    { value : 1, name : '1 Star and Above' },
+    { value : 2, name : '2 Star and Above' },
+    { value : 3, name : '3 Star and Above' },
+    { value : 4, name : '4 Star and Above' },
+    { value : 5, name : '5 Star' }
+]
+
+
 function classNames(...classes) {
     return classes.filter(Boolean).join(' ')
 }
@@ -190,6 +223,23 @@ export default function ProductListing() {
    
     }
   }
+
+      const price = (from, to) => {
+        setPriceFrom(from)
+        setPriceTo(to)
+        setCurrentPage(1)
+    }
+
+    const discounted = (from, to) => {
+        setDiscountFrom(from)
+        setDiscountTo(to)
+        setCurrentPage(1)
+    }
+
+    const ratingFilter = (rate) => {
+        setRating(rate);
+    }
+
 
     return (
         <>
@@ -461,6 +511,152 @@ export default function ProductListing() {
                                                         </div>
                                                         :
                                                         ''
+                                                    ))}
+                                                </div>
+                                            </DisclosurePanel>
+                                        </Disclosure>
+                                        <Disclosure as="div" className="border-b border-gray-200 py-6">
+                                            <h3 className="-my-3 flow-root">
+                                                <DisclosureButton className="group flex w-full items-center justify-between bg-white py-3 text-sm text-gray-400 hover:text-gray-500">
+                                                    <span className="font-medium text-gray-900">Price Filter</span>
+                                                    <span className="ml-6 flex items-center">
+                                                        <PlusIcon aria-hidden="true" className="size-5 group-data-open:hidden" />
+                                                        <MinusIcon aria-hidden="true" className="size-5 group-not-data-open:hidden" />
+                                                    </span>
+                                                </DisclosureButton>
+                                            </h3>
+                                            <DisclosurePanel className="pt-6">
+                                                <div className="space-y-4">
+                                                    {priceRange.map((option, optionIdx) => (
+                                                        
+                                                    <div key={optionIdx} class="flex items-center gap-x-3">
+                                                        <input id={option.from} type="radio" name="price-filter" class="relative size-4 appearance-none rounded-full border border-gray-300 bg-white before:absolute before:inset-1 before:rounded-full before:bg-white not-checked:before:hidden checked:border-indigo-600 checked:bg-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 disabled:border-gray-300 disabled:bg-gray-100 disabled:before:bg-gray-400 forced-colors:appearance-auto forced-colors:before:hidden" />
+                                                        <label for={option.from} class="block text-sm/6 font-medium text-gray-900">{option.name}</label>
+                                                    </div>                                        
+                                                    ))}
+                                                </div>
+                                            </DisclosurePanel>
+                                        </Disclosure>
+                                        <Disclosure as="div" className="border-b border-gray-200 py-6">
+                                            <h3 className="-my-3 flow-root">
+                                                <DisclosureButton className="group flex w-full items-center justify-between bg-white py-3 text-sm text-gray-400 hover:text-gray-500">
+                                                    <span className="font-medium text-gray-900">Brands</span>
+                                                    <span className="ml-6 flex items-center">
+                                                        <PlusIcon aria-hidden="true" className="size-5 group-data-open:hidden" />
+                                                        <MinusIcon aria-hidden="true" className="size-5 group-not-data-open:hidden" />
+                                                    </span>
+                                                </DisclosureButton>
+                                            </h3>
+                                            <DisclosurePanel className="pt-6">
+                                                <div className="space-y-4">
+                                                    {brands.map((option, optionIdx) => (
+                                                        option.name!=''
+                                                        ?
+                                                        <div key={option.slug} className="flex gap-3">
+                                                            <div className="flex h-5 shrink-0 items-center">
+                                                                <div className="group grid size-4 grid-cols-1">
+                                                                    <input         
+                                                                    onClick={() => filterBrand(option.slug)}                                                          
+                                                                        id={`filter-${option.slug}`}
+                                                                        type="checkbox"
+                                                                        className="col-start-1 row-start-1 appearance-none rounded-sm border border-gray-300 bg-white checked:border-indigo-600 checked:bg-indigo-600 indeterminate:border-indigo-600 indeterminate:bg-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 disabled:border-gray-300 disabled:bg-gray-100 disabled:checked:bg-gray-100 forced-colors:appearance-auto"
+                                                                    />
+                                                                    <svg
+                                                                        fill="none"
+                                                                        viewBox="0 0 14 14"
+                                                                        className="pointer-events-none col-start-1 row-start-1 size-3.5 self-center justify-self-center stroke-white group-has-disabled:stroke-gray-950/25"
+                                                                    >
+                                                                        <path
+                                                                            d="M3 8L6 11L11 3.5"
+                                                                            strokeWidth={2}
+                                                                            strokeLinecap="round"
+                                                                            strokeLinejoin="round"
+                                                                            className="opacity-0 group-has-checked:opacity-100"
+                                                                        />
+                                                                        <path
+                                                                            d="M3 7H11"
+                                                                            strokeWidth={2}
+                                                                            strokeLinecap="round"
+                                                                            strokeLinejoin="round"
+                                                                            className="opacity-0 group-has-indeterminate:opacity-100"
+                                                                        />
+                                                                    </svg>
+                                                                </div>
+                                                            </div>
+                                                            <label htmlFor={`filter-${option.slug}`} className="text-sm text-gray-600">
+                                                                {option.name}
+                                                            </label>
+                                                        </div>
+                                                        :
+                                                        ''
+                                                    ))}
+                                                </div>
+                                            </DisclosurePanel>
+                                        </Disclosure>
+                                        <Disclosure as="div" className="border-b border-gray-200 py-6">
+                                            <h3 className="-my-3 flow-root">
+                                                <DisclosureButton className="group flex w-full items-center justify-between bg-white py-3 text-sm text-gray-400 hover:text-gray-500">
+                                                    <span className="font-medium text-gray-900">Price Filter</span>
+                                                    <span className="ml-6 flex items-center">
+                                                        <PlusIcon aria-hidden="true" className="size-5 group-data-open:hidden" />
+                                                        <MinusIcon aria-hidden="true" className="size-5 group-not-data-open:hidden" />
+                                                    </span>
+                                                </DisclosureButton>
+                                            </h3>
+                                            <DisclosurePanel className="pt-6">
+                                                <div className="space-y-4">
+                                                    {priceRange.map((option, optionIdx) => (
+                                                        
+                                                    <div key={optionIdx} class="flex items-center gap-x-3">
+                                                        <input id={option.from} onClick={()=>price(option.from,option.to)} type="radio" name="price-filter" class="relative size-4 appearance-none rounded-full border border-gray-300 bg-white before:absolute before:inset-1 before:rounded-full before:bg-white not-checked:before:hidden checked:border-indigo-600 checked:bg-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 disabled:border-gray-300 disabled:bg-gray-100 disabled:before:bg-gray-400 forced-colors:appearance-auto forced-colors:before:hidden" />
+                                                        <label for={option.from} class="block text-sm/6 font-medium text-gray-900">{option.name}</label>
+                                                    </div>                                        
+                                                    ))}
+                                                </div>
+                                            </DisclosurePanel>
+                                        </Disclosure>
+
+                                        <Disclosure as="div" className="border-b border-gray-200 py-6">
+                                            <h3 className="-my-3 flow-root">
+                                                <DisclosureButton className="group flex w-full items-center justify-between bg-white py-3 text-sm text-gray-400 hover:text-gray-500">
+                                                    <span className="font-medium text-gray-900">Discounted Filter</span>
+                                                    <span className="ml-6 flex items-center">
+                                                        <PlusIcon aria-hidden="true" className="size-5 group-data-open:hidden" />
+                                                        <MinusIcon aria-hidden="true" className="size-5 group-not-data-open:hidden" />
+                                                    </span>
+                                                </DisclosureButton>
+                                            </h3>
+                                            <DisclosurePanel className="pt-6">
+                                                <div className="space-y-4">
+                                                    {discountedRange.map((option, optionIdx) => (
+                                                        
+                                                    <div key={optionIdx} class="flex items-center gap-x-3">
+                                                        <input id={option.from} onClick={()=>discounted(option.from,option.to)} type="radio" name="discounted-filter" class="relative size-4 appearance-none rounded-full border border-gray-300 bg-white before:absolute before:inset-1 before:rounded-full before:bg-white not-checked:before:hidden checked:border-indigo-600 checked:bg-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 disabled:border-gray-300 disabled:bg-gray-100 disabled:before:bg-gray-400 forced-colors:appearance-auto forced-colors:before:hidden" />
+                                                        <label for={option.from} class="block text-sm/6 font-medium text-gray-900">{option.name}</label>
+                                                    </div>                                        
+                                                    ))}
+                                                </div>
+                                            </DisclosurePanel>
+                                        </Disclosure>
+
+                                        <Disclosure as="div" className="border-b border-gray-200 py-6">
+                                            <h3 className="-my-3 flow-root">
+                                                <DisclosureButton className="group flex w-full items-center justify-between bg-white py-3 text-sm text-gray-400 hover:text-gray-500">
+                                                    <span className="font-medium text-gray-900">Rating Filter</span>
+                                                    <span className="ml-6 flex items-center">
+                                                        <PlusIcon aria-hidden="true" className="size-5 group-data-open:hidden" />
+                                                        <MinusIcon aria-hidden="true" className="size-5 group-not-data-open:hidden" />
+                                                    </span>
+                                                </DisclosureButton>
+                                            </h3>
+                                            <DisclosurePanel className="pt-6">
+                                                <div className="space-y-4">
+                                                    {ratingRange.map((option, optionIdx) => (
+                                                        
+                                                    <div key={optionIdx} class="flex items-center gap-x-3">
+                                                        <input id={option.from} onClick={()=>ratingFilter(option.value)} type="radio" name="rating-filter" class="relative size-4 appearance-none rounded-full border border-gray-300 bg-white before:absolute before:inset-1 before:rounded-full before:bg-white not-checked:before:hidden checked:border-indigo-600 checked:bg-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 disabled:border-gray-300 disabled:bg-gray-100 disabled:before:bg-gray-400 forced-colors:appearance-auto forced-colors:before:hidden" />
+                                                        <label for={option.from} class="block text-sm/6 font-medium text-gray-900">{option.name}</label>
+                                                    </div>                                        
                                                     ))}
                                                 </div>
                                             </DisclosurePanel>
